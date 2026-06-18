@@ -1,0 +1,17 @@
+[Unit]
+Description=LKP personal site
+After=network.target mysql.service
+
+[Service]
+User=www-data
+WorkingDirectory=/opt/lkp-site
+Environment=SPRING_DATASOURCE_URL=jdbc:mysql://127.0.0.1:3306/lkp_site?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+Environment=SPRING_DATASOURCE_USERNAME=lkp_site
+Environment=SPRING_DATASOURCE_PASSWORD=change-me
+Environment=CMS_UPLOAD_DIR=/opt/lkp-site/uploads
+ExecStart=/usr/bin/java -jar /opt/lkp-site/lkp-0.0.1-SNAPSHOT.jar
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

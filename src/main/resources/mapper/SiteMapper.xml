@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.lkp.lkp.mapper.SiteMapper">
+    <resultMap id="ProfileDTOMap" type="org.lkp.lkp.dto.ProfileDTO">
+        <id column="id" property="id"/>
+        <result column="full_name" property="fullName"/>
+        <result column="title" property="title"/>
+        <result column="location" property="location"/>
+        <result column="summary" property="summary"/>
+        <result column="email" property="email"/>
+        <result column="phone" property="phone"/>
+        <result column="github_url" property="githubUrl"/>
+        <result column="linkedin_url" property="linkedinUrl"/>
+        <result column="avatar_file_id" property="avatarFileId"/>
+        <result column="resume_file_id" property="resumeFileId"/>
+    </resultMap>
+    <resultMap id="SkillDTOMap" type="org.lkp.lkp.dto.SkillDTO">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="category" property="category"/>
+        <result column="level_text" property="levelText"/>
+        <result column="sort_order" property="sortOrder"/>
+    </resultMap>
+    <resultMap id="ExperienceDTOMap" type="org.lkp.lkp.dto.ExperienceDTO">
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="organization" property="organization"/>
+        <result column="period_text" property="periodText"/>
+        <result column="description" property="description"/>
+        <result column="sort_order" property="sortOrder"/>
+    </resultMap>
+    <resultMap id="ContactDTOMap" type="org.lkp.lkp.dto.ContactDTO">
+        <id column="id" property="id"/>
+        <result column="label" property="label"/>
+        <result column="value_text" property="valueText"/>
+        <result column="url" property="url"/>
+        <result column="sort_order" property="sortOrder"/>
+    </resultMap>
+
+    <select id="selectProfile" resultMap="ProfileDTOMap">
+        SELECT * FROM profile WHERE id = 1
+    </select>
+
+    <insert id="upsertProfile">
+        INSERT INTO profile(id, full_name, title, location, summary, email, phone, github_url, linkedin_url, avatar_file_id, resume_file_id)
+        VALUES(1, #{fullName}, #{title}, #{location}, #{summary}, #{email}, #{phone}, #{githubUrl}, #{linkedinUrl}, #{avatarFileId}, #{resumeFileId})
+        ON DUPLICATE KEY UPDATE
+        full_name = VALUES(full_name),
+        title = VALUES(title),
+        location = VALUES(location),
+        summary = VALUES(summary),
+        email = VALUES(email),
+        phone = VALUES(phone),
+        github_url = VALUES(github_url),
+        linkedin_url = VALUES(linkedin_url),
+        avatar_file_id = VALUES(avatar_file_id),
+        resume_file_id = VALUES(resume_file_id)
+    </insert>
+
+    <select id="selectSkills" resultMap="SkillDTOMap">
+        SELECT * FROM skills ORDER BY sort_order, id
+    </select>
+
+    <delete id="deleteSkills">
+        DELETE FROM skills
+    </delete>
+
+    <insert id="insertSkill">
+        INSERT INTO skills(name, category, level_text, sort_order)
+        VALUES(#{name}, #{category}, #{levelText}, #{sortOrder})
+    </insert>
+
+    <select id="selectExperiences" resultMap="ExperienceDTOMap">
+        SELECT * FROM experiences ORDER BY sort_order, id
+    </select>
+
+    <delete id="deleteExperiences">
+        DELETE FROM experiences
+    </delete>
+
+    <insert id="insertExperience">
+        INSERT INTO experiences(title, organization, period_text, description, sort_order)
+        VALUES(#{title}, #{organization}, #{periodText}, #{description}, #{sortOrder})
+    </insert>
+
+    <select id="selectContacts" resultMap="ContactDTOMap">
+        SELECT * FROM contacts ORDER BY sort_order, id
+    </select>
+
+    <delete id="deleteContacts">
+        DELETE FROM contacts
+    </delete>
+
+    <insert id="insertContact">
+        INSERT INTO contacts(label, value_text, url, sort_order)
+        VALUES(#{label}, #{valueText}, #{url}, #{sortOrder})
+    </insert>
+</mapper>

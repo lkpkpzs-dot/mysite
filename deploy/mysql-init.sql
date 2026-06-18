@@ -1,0 +1,7 @@
+CREATE DATABASE IF NOT EXISTS lkp_site
+  DEFAULT CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+CREATE USER IF NOT EXISTS 'lkp_site'@'%' IDENTIFIED BY 'change-me';
+GRANT ALL PRIVILEGES ON lkp_site.* TO 'lkp_site'@'%';
+FLUSH PRIVILEGES;
